@@ -1,0 +1,22 @@
+{
+  "name": "virtual-ui-kit",
+  "version": "1.0.17",
+  "description": "Virtual Library for React",
+  "license": "ISC",
+  "author": "Deepak",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.0.0"
+  }
+}
