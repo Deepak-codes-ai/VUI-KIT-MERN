@@ -22,7 +22,7 @@ import WriteArticle from "./pages/WriteArticle";
 import Auth from "./components/Auth";
 import VdoTutorial from "./pages/VdoTutorial";
 
-export const ServerURL = "http://localhost:3000";
+export const ServerURL = "https://vui-kit-mern-1.onrender.com";
 
 const App = () => {
   const dispatch = useDispatch();
