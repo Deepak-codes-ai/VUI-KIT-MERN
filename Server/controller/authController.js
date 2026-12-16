@@ -171,12 +171,12 @@ export const login = async (req, res) => {
 
     const token = await generateToken(user._id);
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+ res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
 
     return res.status(200).json({
       message: "Login successful",
@@ -242,12 +242,12 @@ export const googleAuth = async (req, res) => {
     const token = await generateToken(user._id);
 
     // Local development cookie
-    res.cookie("token", token, {
-      httpOnly: false,
-      secure: true,
-      sameSite: "none",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
 
     return res.status(200).json({
       message: "Google authentication successful",
@@ -385,7 +385,7 @@ export const resetPassword = async (req, res) => {
 export const logOut = async (req, res) => {
   try {
     res.clearCookie("token", {
-      httpOnly: false,
+      httpOnly: true,
       secure: true,
       sameSite: "none",
     });
@@ -394,8 +394,6 @@ export const logOut = async (req, res) => {
       message: "Logout successful",
     });
   } catch (error) {
-    console.log("LOGOUT ERROR:", error);
-
     return res.status(500).json({
       message: "Internal Server Error",
     });
